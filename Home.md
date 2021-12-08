@@ -2,7 +2,7 @@ Welcome to the esp8266-fastled-webserver wiki!
 
 The main [README.md](https://github.com/jasoncoon/esp8266-fastled-webserver/blob/main/README.md) provides an overview of the project.
 
-### Changes ~ November 2021
+# Changes ~ November 2021
 
 Prior to November 2021, this depot used a different branch for each product being built.  (e.g., Fibonacci512, Kraken64, and the base esp8266-fastled-webserver).  This resulted in many differences in what effects were available for each product, and some fixes were made in one branch, but not the others.
 
@@ -13,73 +13,33 @@ Starting with PR #212 (sometime in November 2021), some major changes occurred.
 3. Configuration defaults were generated for all active products.
 4. Uses LittleFS instead of SPIFFS for the file system.  If you're getting `Not Found: /` errors, see [solution](https://github.com/jasoncoon/esp8266-fastled-webserver/issues/222#issuecomment-988419997).
 
+# Missing FileSystem (aka `Not Found: /` errors)?
 
+In mid-November 2021, this depot moved away from the deprecated SPIFFS.
+Because this depot now uses a different file system (LittleFS), the existing file system on your boards won't be recognized without a couple extra steps.  These are essentially the same steps that were needed when first flashing a SPIFFS board onto a new ESP device.
 
-### So how do you customize...
+To fix the issue, you need to create and upload the LittleFS image.  This is normally a one-time cost per physical board, unless you fully erase the flash.
 
-For example, let's presume you want to build the "ESP Thing"
-(parallel 6-output board) features, and change the
-number of pixels on each of those outputs from its default of
-50 pixels per output to something much less....
+For Arduino, follow the instructions given at "Upload tool for LittleFS on ESP8266 (arduino IDE)" at:
+https://github.com/earlephilhower/arduino-esp8266littlefs-plugin
 
-<hr/><details><summary>Configuration In Arduino</summary><P/>
+<details><summary>Explanation</summary><P/>
 
-In the Arduino environment, you simply edit config.h as follows:
+LittleFS is a different file system than SPIFFS, and neither file system understands the data layout used by the other file system.  Therefore, even if you upload (or already have uploaded) a SPIFFS file system image to your device, your sketch (now using LittleFS) won't recognize it as a valid file system image.  The same result would occur if you upload a LittleFS filesystem, if your sketch uses SPIFFS.
 
-https://github.com/jasoncoon/esp8266-fastled-webserver/blob/b1dd8e9938eca5a93f8d11b1a8bf0389d653b3e6/esp8266-fastled-webserver/config.h#L27-L28
+The transition from SPIFFS to LittleFS means that the file system image needs to be written (once per physical ESP device).  This is true even though you may have previously written it as SPIFFS.  Once it's written, unless the file system changes, you likely won't need to write it again.
 
-You would replace line 28 with the following contents:
+</details><hr/>
 
-```c++
-    #define PRODUCT_ESP8266_THING   // select the product to build
-    #define NUM_PIXELS 72           // Total number of pixels on all ports
-    #define PIXELS_ON_DATA_PIN_1 5  // Let's put a prime number of pixels on each data pin...
-    #define PIXELS_ON_DATA_PIN_2 7
-    #define PIXELS_ON_DATA_PIN_3 11
-    #define PIXELS_ON_DATA_PIN_4 13
-    #define PIXELS_ON_DATA_PIN_5 17
-    #define PIXELS_ON_DATA_PIN_6 19
-    // add other changes as you'd like
-    // see "./include/configs/product/product_template.h"
-    // for documentation on the various configuration
-    // options.
-```
+# Upload the file system image via PlatformIO (VSCode)
 
+0. Open PlatformIO  (the alien head on far left)
+1. Select the environment that you are building for
+2. Expand the `Platform` options under that environment
+3. Optionally, choose `Build Filesystem Image` to verify building the image works
+4. Choose `Upload Filesystem Image` to upload over USB
+5. Choose `Upload Filesystem Image OTA` to upload using ArduinoOTA (if your sketch enabled that feature)
 
+<img width="187" alt="image" src="https://user-images.githubusercontent.com/740168/145133296-6d0fe669-3f43-41f2-8c2d-02aedfcb2967.png">
 
-</details><HR/>
-<details><summary>Configuration In PlatformIO</summary><P/>
-
-PlatformIO allows you to add custom build environments
-via the file `platformio_override.ini`.  Just create it
-in the root of the depot, with the following contents:
-
-
-```ini
-
-[env:custom_esp_thing_older]
-platform = ${common.platform_default}
-platform_packages = ${common.platform_packages}
-lib_deps = ${esp8266.lib_deps}
-board = d1_mini
-board_build.ldscript = ${common.ldscript_4m1m}
-build_unflags = ${common.build_unflags}
-build_flags =
-	${common.build_flags_esp8266}
-	-D PRODUCT_ESP8266_THING
-	-D NUM_PIXELS=72
-	-D PIXELS_ON_DATA_PIN_1=5
-	-D PIXELS_ON_DATA_PIN_2=7
-	-D PIXELS_ON_DATA_PIN_3=11
-	-D PIXELS_ON_DATA_PIN_4=13
-	-D PIXELS_ON_DATA_PIN_5=17
-	-D PIXELS_ON_DATA_PIN_6=19
-```
-
-Then, manually refresh the PlatformIO project list:
-![image](https://user-images.githubusercontent.com/740168/143660983-8e1cdef4-720f-4b2c-bc15-6647e470903b.png)
-
-That's all.  Your custom build environment will appear, and expanding it will give you the same options to build / upload file system / etc.
-
-</details><HR/>
-
+<hr/>
