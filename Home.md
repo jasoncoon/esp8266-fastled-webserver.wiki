@@ -11,6 +11,9 @@ Starting with PR #212 (sometime in November 2021), some major changes occurred.
 1. While the project still builds in Arduino, support was added to also build in PlatformIO.
 2. The code from all active products was merged into the `main` branch.
 3. Configuration defaults were generated for all active products.
+4. Uses LittleFS instead of SPIFFS for the file system.  If you're getting `Not Found: /` errors, see [solution](https://github.com/jasoncoon/esp8266-fastled-webserver/issues/222#issuecomment-988419997).
+
+
 
 ### So how do you customize...
 
