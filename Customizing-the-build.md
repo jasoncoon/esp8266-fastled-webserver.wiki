@@ -8,7 +8,7 @@ For illustrative purposes, this page will modify the number
 of pixels attached to each of the outputs.  Because the intent
 is to educate, a unique prime number will be used for each output.
 
-<hr/><details><summary>Configuration In Arduino</summary><P/>
+# Configuration In Arduino
 
 In the Arduino environment, you simply edit config.h as follows:
 
@@ -33,13 +33,11 @@ You would replace line 28 with the following contents:
 
 
 
-</details><HR/>
-<details><summary>Configuration In PlatformIO</summary><P/>
+# Configuration In PlatformIO
 
 PlatformIO allows you to add custom build environments
 via the file `platformio_override.ini`.  Just create it
 in the root of the depot, with the following contents:
-
 
 ```ini
 
@@ -67,8 +65,9 @@ Then, manually refresh the PlatformIO project list:
 
 That's all.  Your custom build environment will appear, and expanding it will give you the same options to build / upload file system / etc.
 
-</details><HR/>
-<details><summary>Where do I find the things that can be configured this way?</summary><P/>
+An example [`platform_override.ini`](https://github.com/jasoncoon/esp8266-fastled-webserver/blob/05637ca89085c05b6e7e50ab1de9b17b9ff699b2/platformio_override_example.ini) is checked in.
+
+# Where do I find configuration for ...?
 
 The list of "products" that have predefined behavior can be found in [`config.h`](https://github.com/jasoncoon/esp8266-fastled-webserver/blob/05637ca89085c05b6e7e50ab1de9b17b9ff699b2/esp8266-fastled-webserver/config.h#L28-L39).
 
@@ -77,5 +76,4 @@ Documentation for supported `#define` values can be found in [`include/configs/p
 You can review the defaults that are in use for "ESP Thing" in its
 product specific config file at [`include/configs/product/esp8266_thing.h`](https://github.com/jasoncoon/esp8266-fastled-webserver/blob/05637ca89085c05b6e7e50ab1de9b17b9ff699b2/esp8266-fastled-webserver/include/configs/product/esp8266_thing.h).
 
-</details><HR/>
 
