@@ -1,8 +1,8 @@
-Welcome to the esp8266-fastled-webserver wiki!
+# Welcome to the esp8266-fastled-webserver wiki!
 
 The main [README.md](https://github.com/jasoncoon/esp8266-fastled-webserver/blob/main/README.md) provides an overview of the project.
 
-# Changes ~ November 2021
+## Changes ~ November 2021
 
 Prior to November 2021, this depot used a different branch for each product being built.  (e.g., Fibonacci512, Kraken64, and the base esp8266-fastled-webserver).  This resulted in many differences in what effects were available for each product, and some fixes were made in one branch, but not the others.
 
@@ -12,6 +12,7 @@ Starting with PR #212 (sometime in November 2021), some major changes occurred.
 2. The code from all active products was merged into the `main` branch.
 3. Configuration defaults were generated for all active products.
 4. Uses LittleFS instead of SPIFFS for the file system.  If you're getting `Not Found: /` errors, see [solution](https://github.com/jasoncoon/esp8266-fastled-webserver/issues/222#issuecomment-988419997).
+5. All Fibonacci boards now define the same angle as "up".  All boards (except Fib256) used to define angle 0 (the +Y axis) as 12 o'clock, but now define  angle 64 (what was the +X axis) as 12 o'clock.  See [Issue 225](https://github.com/jasoncoon/esp8266-fastled-webserver/issues/225) for details.
 
 # Missing FileSystem (aka `Not Found: /` errors)?
 
